@@ -1,0 +1,155 @@
+body[data-ts-tone]{--ts-bg:#fff;--ts-text:#202124;--ts-sub:#4d5156;--ts-line:#dadce0;--ts-box:#fff;--ts-chip:#f1f3f4;--ts-link:#1a0dab;--ts-blue:#1a73e8;--ts-active:#174ea6;--ts-tint:#e8f0fe;--ts-shadow:0 1px 6px #20212424;color-scheme:light}
+body[data-ts-tone=night]{--ts-bg:#202124;--ts-text:#e8eaed;--ts-sub:#bdc1c6;--ts-line:#494c50;--ts-box:#34373d;--ts-chip:#303134;--ts-link:#99baff;--ts-blue:#a8c7fa;--ts-active:#c2d7ff;--ts-tint:#303e54;--ts-shadow:none;color-scheme:dark}
+body[data-ts-view]{--SmartThemeBodyColor:var(--ts-text);--SmartThemeBlurTintColor:var(--ts-bg);--SmartThemeBorderColor:var(--ts-line);--SmartThemeChatTintColor:var(--ts-bg);--SmartThemeEmColor:var(--ts-sub);--SmartThemeQuoteColor:var(--ts-active);--SmartThemeShadowColor:transparent;background:var(--ts-bg)!important;color:var(--ts-text)}
+body[data-ts-view] :is(#top-bar,#top-settings-holder>.drawer>.drawer-toggle),body[data-ts-view]:not([data-ts-view=chat]) #bg1{display:none!important}
+body[data-ts-view] #top-settings-holder{height:0;width:100%;position:static;z-index:auto}
+body[data-ts-view] #top-settings-holder>.drawer{display:contents}
+body[data-ts-view] .ts-page-panel:not(.ts-panel){display:none!important;transition:none!important}
+body[data-ts-view]:not([data-ts-view=chat]) :is(#expression-wrapper,#visual-novel-wrapper,#floatingPrompt,#cfgConfig,#logprobsViewer){display:none!important}
+body[data-ts-view]:not([data-ts-view=chat]) #sheld{display:none!important}
+#ts-app,#ts-app *{box-sizing:border-box;text-shadow:none;font-family:Arial,"PingFang SC",sans-serif}
+#ts-app{position:fixed;inset:0 0 auto;background:var(--ts-bg);color:var(--ts-text);z-index:3000;font:15px/1.5 Arial,sans-serif;--ts-left:clamp(18px,10vw,180px)}
+#ts-app.ts-full{bottom:0;overflow:auto;overscroll-behavior:contain}
+#ts-app header,#ts-app .ts-search,#ts-app .ts-menu,#ts-app .ts-actions,#ts-app nav,#ts-app footer,#ts-app .ts-intro{display:flex;align-items:center}
+#ts-app header{gap:22px;padding:16px 24px 10px var(--ts-left);min-height:66px}
+#ts-app button{color:inherit;background:none;border:0;margin:0;font:inherit;cursor:pointer;letter-spacing:normal;padding:8px 12px;text-align:inherit}
+#ts-app button:hover{text-decoration:underline}
+#ts-app button:focus-visible,#ts-app input:focus-visible{outline:2px solid var(--ts-blue);outline-offset:1px}
+#ts-app header .ts-menu{margin-left:auto;gap:2px;white-space:nowrap;font-size:14px}
+#ts-app .ts-brand,#ts-app .ts-wordmark{letter-spacing:-.065em;color:var(--ts-blue);font-weight:550}
+#ts-app .ts-brand{padding:0;font-size:28px}
+#ts-app main{max-width:720px;margin:0 20px 40px var(--ts-left)}
+#ts-app h1{font-size:26px;color:inherit;margin:12px 0;font-weight:500}
+#ts-app .ts-search{flex:1;max-width:720px;padding:4px 8px 4px 22px;border:1px solid var(--ts-line);border-radius:28px;background:var(--ts-box);box-shadow:var(--ts-shadow);min-height:48px}
+#ts-app .ts-search:focus-within{border-color:var(--ts-blue)}
+#ts-app .ts-search input{flex:1;min-width:0;background:transparent;color:var(--ts-text);border:0;font-size:16px;outline:0}
+#ts-app .ts-search-submit{color:var(--ts-active);border-radius:22px}
+#ts-app .ts-note{color:var(--ts-active);font-size:14px;padding-left:0}
+body[data-ts-view=home] #ts-app header{padding:12px 18px}
+body[data-ts-view=home] #ts-app main{max-width:688px;width:calc(100% - 32px);margin:clamp(44px,10vh,128px) auto 64px;text-align:center}
+#ts-app .ts-wordmark{font-size:clamp(62px,9vw,92px);line-height:1.1;margin:0 0 32px}
+#ts-app .ts-actions{justify-content:center;gap:12px;margin:26px 0 30px}
+#ts-app .ts-actions button,#ts-app .ts-primary{background:var(--ts-chip);border:1px solid transparent;border-radius:5px;padding:8px 16px}
+#ts-app .ts-actions button:hover{border-color:var(--ts-line);text-decoration:none}
+#ts-app footer{position:absolute;bottom:0;width:100%;min-height:46px;justify-content:space-between;padding:0 24px;background:var(--ts-chip);color:var(--ts-sub);font-size:14px}
+#ts-app nav{gap:12px;margin:0 0 26px;border-bottom:1px solid var(--ts-line)}
+#ts-app nav button{color:var(--ts-sub);padding:12px 4px;border-bottom:3px solid transparent}
+#ts-app nav button[aria-pressed=true]{color:var(--ts-text);border-color:currentColor}
+#ts-app article{margin:0 0 22px}
+#ts-app small,#ts-app .ts-intro span{color:var(--ts-sub);font-size:13px}
+#ts-app .ts-link{display:block;color:var(--ts-link);font-size:20px;padding:2px 0}
+#ts-app p{color:var(--ts-sub);margin:2px 0;line-height:1.55}
+#ts-app .ts-roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;margin-top:20px}
+#ts-app .ts-character{padding:0;overflow:hidden;text-align:left}
+#ts-app .ts-character img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--ts-chip)}
+#ts-app .ts-character span{display:block;margin:5px 0;overflow-wrap:anywhere}
+#ts-app:not(.ts-full) main{max-width:none;margin:0;padding:0 16px 10px var(--ts-left);border-bottom:1px solid var(--ts-line)}
+#ts-app .ts-intro{gap:4px 16px;flex-wrap:wrap}
+#ts-app .ts-intro h1{font-size:22px}
+body[data-ts-view] .drawer-content.ts-panel{position:fixed!important;display:block!important;inset:var(--ts-top,130px) 0 0!important;width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;padding:20px max(18px,calc((100vw - 900px)/2)) 70px!important;overflow:auto!important;border:0!important;border-radius:0!important;background:var(--ts-bg)!important;color:var(--ts-text);box-shadow:none!important;transform:none!important;transition:none!important}
+body[data-ts-view] .ts-panel :is(.drag-grabber,#lm_button_panel_pin_div,#rm_button_panel_pin_div){display:none!important}
+body[data-ts-view=background] #Backgrounds.ts-panel{display:flex!important;padding-bottom:12px!important}
+body[data-ts-view=background] #bg_tabs{flex:1 1 0;min-height:0;height:auto;flex-wrap:nowrap}
+body[data-ts-view=background] #bg_tabs .bg_tab_panel{min-height:0;height:auto}
+body[data-ts-view=settings] #user-settings-block .checkbox_label [data-ts-label]::after{white-space:normal;overflow-wrap:anywhere}
+body[data-ts-view=preset] #completion_prompt_manager{width:100%;min-width:0}
+body[data-ts-view=preset] #completion_prompt_manager .completion_prompt_manager_footer{box-sizing:border-box;flex-wrap:wrap}
+body[data-ts-view] :is(.ts-panel,dialog.popup,#options) :is(select,.text_pole,.menu_button){color:var(--ts-text);background-color:var(--ts-chip);border-color:var(--ts-line);text-shadow:none;border-radius:8px}
+body[data-ts-view] :is(.ts-panel,#sheld) [data-ts-label]::after{content:attr(data-ts-label);font:500 12px/1.4 Arial,"PingFang SC",sans-serif;white-space:nowrap;margin-inline:4px;color:var(--ts-text)}
+body[data-ts-view] :is(.ts-panel,#sheld) [data-ts-label]{width:auto;max-width:none;min-width:24px}
+body[data-ts-view] .ts-api-guide{margin:0 0 20px;padding:16px 20px;border-radius:16px;background:var(--ts-tint);color:var(--ts-text)}
+body[data-ts-view] .ts-api-guide h2{font:500 20px Arial,sans-serif;margin:0 0 6px}
+body[data-ts-view] .ts-api-guide p{margin:4px 0;color:var(--ts-sub)}
+body[data-ts-view] .ts-api-guide button{margin:6px 6px 0 0;background:var(--ts-bg);border:1px solid var(--ts-line);border-radius:22px;color:var(--ts-active);padding:8px 12px;font:14px Arial,sans-serif;cursor:pointer}
+body[data-ts-view=chat] .extraMesButtons{flex-wrap:wrap}
+body[data-ts-view=chat] .mes_buttons{max-width:100%;flex-wrap:wrap}
+body[data-ts-view=chat] #sheld{position:fixed!important;inset:var(--ts-top,130px) 0 0!important;margin:auto!important;width:min(100%,var(--sheldWidth,900px));height:auto!important;max-height:none!important}
+body[data-ts-view=chat] #chat{padding-inline:clamp(8px,2vw,24px)}
+body[data-ts-view=chat] #send_form{margin:4px 8px 12px;padding:8px;background:var(--ts-box);border:1px solid var(--ts-line);border-radius:24px;color:var(--ts-text)}
+body[data-ts-view=chat] #send_textarea{color:var(--ts-text);background:transparent;box-shadow:none}
+body[data-ts-view] :is(dialog.popup,#options){background:var(--ts-bg);color:var(--ts-text);border:1px solid var(--ts-line);border-radius:16px}
+#ts-app .ts-answer{margin:4px 0 20px;line-height:1.7}
+#ts-app .ts-follow{margin:4px 0 20px}
+#ts-app .ts-ask{border-top:1px solid var(--ts-line);margin-top:24px;padding:16px 0}
+#ts-app .ts-ask button{color:var(--ts-active)}
+#ts-app .ts-path-note{color:var(--ts-active);font-size:14px}
+.ts-incident{position:fixed;z-index:3200;bottom:max(14px,env(safe-area-inset-bottom));right:12px;max-width:min(360px,calc(100vw - 24px));background:var(--ts-bg);color:var(--ts-text);border:1px solid var(--ts-line);border-radius:16px;padding:14px;box-shadow:0 4px 20px #0002;font:15px/1.5 system-ui}
+.ts-incident span,.ts-incident strong{display:block}
+.ts-incident button{font:inherit;background:var(--ts-chip);color:var(--ts-active);border:0;border-radius:18px;padding:9px 13px;min-height:44px;margin:6px 6px 0 0;cursor:pointer}
+#ts-app .ts-diagnosis h2{font-size:20px;margin:14px 0 6px}
+#ts-app .ts-diagnosis p,#ts-app .ts-diagnosis form,#ts-app .ts-sources,#ts-app details{margin-block:12px}
+#ts-app details summary{cursor:pointer;padding:6px 0}
+#ts-app pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+#ts-app a{color:var(--ts-link)}
+#ts-app section>input[type=search]{width:100%;border-radius:20px;padding:12px;background:var(--ts-box);border:1px solid var(--ts-line);color:var(--ts-text)}
+body[data-ts-view] .ts-located{outline:2px solid var(--ts-blue)!important;outline-offset:3px}
+@media(max-width:720px){#ts-app header{gap:8px;padding:8px 12px;flex-wrap:wrap}#ts-app header .ts-search{order:3;flex-basis:100%}#ts-app .ts-brand{font-size:23px}#ts-app header .ts-menu button{padding:7px}#ts-app .ts-intro h1{font-size:18px;margin:5px 0}#ts-app .ts-intro{gap:3px 10px}#ts-app .ts-roles{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+@media(max-width:1000px){
+    html:has(body[data-ts-view]){transform:none;perspective:none;height:100%;height:100dvh}
+    body[data-ts-view]{touch-action:auto;--ts-safe-left:max(12px,env(safe-area-inset-left));--ts-safe-right:max(12px,env(safe-area-inset-right));--ts-safe-bottom:max(8px,env(safe-area-inset-bottom));--ts-left:var(--ts-safe-left)}
+    #ts-app{padding-top:env(safe-area-inset-top);overflow-wrap:anywhere}
+    #ts-app.ts-full{bottom:var(--ts-keyboard,0px);padding-bottom:var(--ts-safe-bottom);-webkit-overflow-scrolling:touch}
+    body[data-ts-view=home] #ts-app{display:flex;flex-direction:column;padding-bottom:0}
+    body[data-ts-view=home] #ts-app main{flex:1 0 auto;margin:clamp(20px,8dvh,80px) auto 24px}
+    #ts-app footer{position:static;flex-wrap:wrap;gap:2px 8px;padding:4px var(--ts-safe-right) var(--ts-safe-bottom) var(--ts-safe-left);font-size:13px}
+    #ts-app main{margin:0 var(--ts-safe-right) 24px var(--ts-safe-left)}
+    #ts-app :is(button,summary){min-height:44px}
+    #ts-app .ts-menu button{white-space:nowrap}
+    #ts-app :is(input,select,textarea),body[data-ts-view] .ts-panel :is(input:not([type=range]),select,textarea),body[data-ts-view=chat] #send_textarea{font-size:16px}
+    #ts-app .ts-search{min-width:0;max-width:100%}
+    #ts-app nav{overflow-x:auto;flex-wrap:nowrap;gap:12px;margin-bottom:16px}
+    #ts-app :is(.ts-ask,.ts-diagnosis,article,details){min-width:0;max-width:100%}
+    #ts-app pre{max-width:100%;font-size:15px}
+    body[data-ts-view] :is(#right-nav-panel,#left-nav-panel,.drawer-content).ts-panel{box-sizing:border-box;inset:var(--ts-top,118px) 0 var(--ts-keyboard,0px)!important;max-width:100%!important;min-width:0!important;min-height:0!important;padding:12px var(--ts-safe-right) var(--ts-safe-bottom) var(--ts-safe-left)!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+    body[data-ts-view] .ts-panel :is(.flex-container,form,fieldset,.inline-drawer,.inline-drawer-content,.text_pole,select){min-width:0;max-width:100%}
+    body[data-ts-view] .ts-panel :is(#user-settings-block-content,#rm_button_bar,.ts-api-guide){flex-wrap:wrap}
+    body[data-ts-view] .ts-panel .ts-api-guide{padding:12px}
+    body[data-ts-view] .ts-api-guide button{min-height:44px}
+    body[data-ts-view=chat] #sheld{width:100%!important;min-height:0;bottom:var(--ts-keyboard,0px)!important;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+    body[data-ts-view=chat] #chat{flex:1 1 0;min-height:0;max-height:none;overscroll-behavior:contain}
+    body[data-ts-view=chat] #form_sheld{flex:0 0 auto;min-width:0}
+    body[data-ts-view=chat] #send_form{box-sizing:border-box;width:auto;margin:2px 6px var(--ts-safe-bottom);padding:5px 8px}
+    body[data-ts-view=chat] #nonQRFormItems{min-width:0}
+    body[data-ts-view=chat] #send_textarea{min-width:0;max-height:min(28dvh,130px)}
+    .ts-incident{left:var(--ts-safe-left);right:var(--ts-safe-right);margin-left:auto;bottom:calc(var(--ts-keyboard,0px) + var(--ts-safe-bottom));max-height:50dvh;overflow:auto}
+}
+@media(max-width:540px){
+    #ts-app header{padding:4px var(--ts-safe-right) 6px var(--ts-safe-left);min-height:48px;gap:2px 8px}
+    body[data-ts-view=home] #ts-app header{padding:4px var(--ts-safe-right) 4px var(--ts-safe-left)}
+    #ts-app header .ts-menu{font-size:13px}
+    #ts-app header .ts-search{min-height:44px;padding:0 6px 0 14px}
+    #ts-app .ts-actions{flex-wrap:wrap;margin:20px 0 10px}
+    #ts-app:not(.ts-full) main{padding:0 var(--ts-safe-right) 4px var(--ts-safe-left)}
+    #ts-app .ts-intro span{flex:1 1 150px}
+    #ts-app .ts-intro h1{line-height:1.25;margin:3px 0}
+    #ts-app .ts-intro .ts-note{padding:3px}
+    body[data-ts-view] #user-settings-block-content{flex-direction:column}
+    body[data-ts-view] #user-settings-block-content>div{width:100%;flex-basis:auto}
+    body[data-ts-view] #user-settings-block.ts-panel{overflow-wrap:anywhere}
+    body[data-ts-view] #user-settings-block.ts-panel :is(label,small,.menu_button,.checkbox_label){white-space:normal}
+    body[data-ts-view] #user-settings-block.ts-panel>div{max-width:100%;min-width:0;overflow-x:auto}
+    body[data-ts-view] .ts-panel [data-ts-label]::after{white-space:normal}
+}
+@media(max-height:500px) and (max-width:1000px){
+    body[data-ts-view=home] #ts-app main{margin:12px auto}
+    body[data-ts-view=home] #ts-app .ts-wordmark{font-size:42px;margin-bottom:10px}
+    #ts-app:not(.ts-full) main{max-height:18dvh;overflow:auto}
+    #ts-app .ts-intro h1{margin:3px}
+}
+
+/* A native toast or dialog always has the screen to itself. Recovery actions stay in the local history. */
+body:has(#toast-container>.toast,dialog[open],.TH-popup [aria-modal=true])>.ts-incident{display:none!important}
+.ts-error-tools{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;margin-top:6px}
+.ts-error-tools button,#ts-app .ts-error-tools button{
+    display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:5px 10px;
+    color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;font:500 14px/1.4 system-ui,sans-serif;cursor:pointer;
+}
+.ts-error-tools [role=status]{font:400 13px/1.5 system-ui,sans-serif}
+.ts-error-tools [role=status]:empty{display:none}
+.ts-error-tools .ts-copy-buffer{position:fixed;width:1px;height:1px;opacity:0;padding:0;border:0}
+.ts-error-tools .ts-copy-manual{flex-basis:100%;min-height:65px;font:16px/1.4 monospace}
+.ts-error-original{margin:12px 0;text-align:left}
+.ts-error-original pre{max-height:28dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px;margin:5px 0;
+    color:var(--ts-text);background:var(--ts-chip);border-radius:8px;font:14px/1.55 ui-monospace,monospace;user-select:text}
+body[data-ts-view] #toast-container .toast-message,body[data-ts-view] #toast-container .toast-title{user-select:text;overflow-wrap:anywhere}
+body[data-ts-view] #toast-container .ts-error-tools{pointer-events:auto}

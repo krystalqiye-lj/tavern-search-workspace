@@ -1,0 +1,9 @@
+{
+  "display_name": "酒馆搜索 · 日夜工作台",
+  "loading_order": 999,
+  "requires": [],
+  "optional": [],
+  "js": "workspace.js",
+  "author": "lanjiu",
+  "version": "1.0.0"
+}
