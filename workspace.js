@@ -19,9 +19,7 @@ const context = () => SillyTavern.getContext();
 const requestedTheme=new URLSearchParams(location.search).get('theme');
 const isWorkspace=requestedTheme===null || requestedTheme==='tavern-search';
 const editorial=new URLSearchParams(location.search).get('layout')!=='classic';
-// SillyTavern initializes its background tabs before APP_READY. Only URLs with
-// a query need these links adjusted for the host's <base href="/">.
-if(isWorkspace && location.search){
+if(isWorkspace){
     const bgTabs=document.querySelectorAll('#bg_tabs .bg_tab_button > a[href^="#"]');
     for(const tab of bgTabs){const local=new URL(location.href);local.hash=tab.getAttribute('href');tab.href=local.href;}
 }
@@ -48,21 +46,8 @@ function action(label, fn, cls) {
     button.onclick = fn;
     return button;
 }
-function jiansheActive() {
-    // A saved setting can outlive the extension. Check the running instance,
-    // which is present even while the theme is still loading its local styles.
-    return Boolean(window.__LANJIU_LUMEOW_UI__ && context().extensionSettings?.lanjiu_lumeow_ui?.enabled);
-}
 function init() {
-    if (!isWorkspace || jiansheActive() || document.querySelector('#ts-app, #lj-root')) return;
-    // Older 建设主题 releases mount in place after saving the switch. Reload
-    // once to release all workspace observers, chat handlers and styles.
-    const themeSwitch = new MutationObserver(() => {
-        if (!document.getElementById('lj-root') || !jiansheActive()) return;
-        themeSwitch.disconnect();
-        location.reload();
-    });
-    themeSwitch.observe(document.body, { childList: true });
+    if (!isWorkspace || document.querySelector('#ts-app')) return;
     const skin = element('link');
     skin.rel = 'stylesheet';
     skin.href = new URL('./workspace.css', import.meta.url).href;
@@ -694,13 +679,4 @@ function init() {
     resumeConversation().catch(error=>console.warn('无法恢复当前对话',error));
     monitorErrors(report);
 }
-if (isWorkspace) {
-    const { eventSource, eventTypes } = context();
-    // APP_INITIALIZED follows extension loading. Register after 建设主题 has
-    // subscribed to APP_READY, regardless of which module was evaluated first.
-    if (eventTypes.APP_INITIALIZED) {
-        eventSource.once(eventTypes.APP_INITIALIZED, () => eventSource.once(eventTypes.APP_READY, init));
-    } else {
-        eventSource.once(eventTypes.APP_READY, () => setTimeout(init, 0));
-    }
-}
+context().eventSource.on(context().eventTypes.APP_READY,init);
