@@ -10,6 +10,7 @@ import {checkChatResources} from './chat-resources.js';
 import {attachSuggestions} from './suggestions.js';
 import {interpret, parseAdvice, paths, rankFeatures} from './help-engine.js';
 import {diagnose, monitorErrors, wantsDiagnosis} from './diagnostics.js';
+import {createIncidentHistory, isStatusOnly} from './incident-history.mjs';
 import {loadLibrary,retrieve,appendSources,sourceLabels} from './library.js';
 import {createJournal} from './journal.js';
 import {createChatBackdrop} from './chat-backdrop.js';
@@ -118,7 +119,7 @@ function init() {
     }
     const syncWidgets=trackCharacterWidgets();
     let view, query, category, diagnosticQuestion='',notice,lastObserved;
-    const events=[];
+    const {events,record}=createIncidentHistory();
     const pagePaths=catalog.map(([id,title,group,help,keywords])=>({id:'page:'+id,page:id,title,path:group+' › '+title,help,keywords,group}));
     let controls=[];
     function go(page, term = '', kind = '全部', destination='') {
@@ -132,23 +133,40 @@ function init() {
         else location.hash = params.toString();
     }
     function report(info,source,raw='',native=false){
-        const now=Date.now(),page=lookup.has(view)?view:null;
-        let incident=events.find(event=>event.raw===raw&&event.info.id===info.id&&event.source===source&&event.page===page&&now-event.time<45000);
-        if(incident){incident.time=now;events.splice(events.indexOf(incident),1);}
-        else incident={info,source,raw,native,time:now,page};
-        events.unshift(incident);if(events.length>12)events.pop();
-        const keep=lastObserved && !native && lastObserved.native && now-lastObserved.time<2500;
-        if(!keep)lastObserved=incident;
+        const {event:incident,first}=record(info,source,raw,native,lookup.has(view)?view:null);
         if(view==='diagnosis'){
+            lastObserved=incident;
             const history=shell.querySelector('.ts-error-history');if(history)fillHistory(history);
             return;
         }
-        notice?.remove();notice=element('aside','','ts-incident');notice.setAttribute('aria-label','报错助手');
-        const selected=lastObserved;
-        notice.append(element('strong','刚才的报错'),element('span',selected.info.title));
-        if(selected.raw)notice.append(copyActions(selected.raw));
-        notice.append(action('查看怎么排查',()=>{lastObserved=selected;diagnosticQuestion='';go('diagnosis');}),action('收起',()=>notice.remove()));
-        body.append(notice);
+        // Keep the dismiss and diagnosis buttons attached during a press.
+        // If the full message arrives later, upgrade only the text and copy tools.
+        if(!first){
+            if(notice?.isConnected && incident.round===lastObserved?.round &&
+                isStatusOnly(lastObserved.raw) && !isStatusOnly(incident.raw)){
+                lastObserved=incident;
+                notice.querySelector('.ts-notice-detail').replaceChildren(element('span',incident.info.title),copyActions(incident.raw));
+            }
+            return;
+        }
+        notice?.remove();
+        const card=element('aside','','ts-incident');
+        notice=card;
+        lastObserved=incident;
+        card.setAttribute('aria-label','报错助手');
+        const detail=element('div','','ts-notice-detail');
+        detail.append(element('span',incident.info.title));
+        if(incident.raw)detail.append(copyActions(incident.raw));
+        card.append(element('strong','刚才的报错'),detail);
+        card.append(action('查看怎么排查',()=>{
+            if(notice!==card)return;
+            diagnosticQuestion='';go('diagnosis');
+        }),action('收起',()=>{
+            if(notice!==card)return;
+            card.remove();
+            notice=null;
+        }));
+        body.append(card);
     }
     function fillHistory(log){
         log.replaceChildren(element('summary',events.length?'最近报错（'+events.length+' 条）':'最近报错'));
@@ -611,7 +629,7 @@ function init() {
                 foot.setAttribute('aria-label','酒馆帮助');foot.append(footRow);cover.append(foot);
             }else shell.append(foot);
         }else if(view==='results')results(main);
-        else if(view==='diagnosis'){notice?.remove();details(main,diagnosticQuestion,null);}
+        else if(view==='diagnosis'){notice?.remove();notice=null;details(main,diagnosticQuestion,null);}
         else if(view==='imports')mountImporter(main);
         else if(view==='manual')manual(main);
         else if(view==='guide')guide(main);
